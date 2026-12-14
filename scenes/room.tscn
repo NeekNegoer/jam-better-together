@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://dwiwav4wc7myy"]
+
+[ext_resource type="Script" uid="uid://dvrwxlasub168" path="res://src/room.gd" id="1_14vil"]
+[ext_resource type="PackedScene" uid="uid://bxw6kmpspe626" path="res://scenes/player.tscn" id="1_85yof"]
+[ext_resource type="Script" uid="uid://dkgnbbvn8cxd7" path="res://src/party.gd" id="2_14vil"]
+[ext_resource type="Script" uid="uid://cougjnqn1cara" path="res://src/sense_filter.gd" id="3_jxe34"]
+
+[sub_resource type="Environment" id="Environment_g0pve"]
+ambient_light_color = Color(0.39498678, 0.3949867, 0.3949867, 1)
+
+[node name="Room" type="Node3D" unique_id=635310879]
+script = ExtResource("1_14vil")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1278222542]
+environment = SubResource("Environment_g0pve")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1906596900 groups=["luz_da_sala"]]
+transform = Transform3D(1, 0, 0, 0, 0.64278764, 0.76604444, 0, -0.76604444, 0.64278764, 0, 0, 0)
+
+[node name="Lamp" type="OmniLight3D" parent="." unique_id=484941447 groups=["luz_da_sala"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+
+[node name="Geometry" type="CSGCombiner3D" parent="." unique_id=764484220]
+use_collision = true
+
+[node name="Floor" type="CSGBox3D" parent="Geometry" unique_id=530556153]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+size = Vector3(10, 0.2, 10)
+
+[node name="Ceiling" type="CSGBox3D" parent="Geometry" unique_id=1261217995]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1, 0)
+visible = false
+size = Vector3(10, 0.2, 10)
+
+[node name="WallN" type="CSGBox3D" parent="Geometry" unique_id=1404223422]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -5)
+size = Vector3(10, 3, 0.2)
+
+[node name="WallS" type="CSGBox3D" parent="Geometry" unique_id=1119080483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 5)
+size = Vector3(10, 3, 0.2)
+
+[node name="WallE" type="CSGBox3D" parent="Geometry" unique_id=1284253555]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5, 1.5, 0)
+size = Vector3(10, 3, 0.2)
+
+[node name="WallW" type="CSGBox3D" parent="Geometry" unique_id=86746056]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5, 1.5, 0)
+size = Vector3(10, 3, 0.2)
+
+[node name="Table" type="CSGBox3D" parent="Geometry" unique_id=1734944515]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, -3)
+size = Vector3(1.5, 0.8, 0.8)
+
+[node name="Players" type="Node3D" parent="." unique_id=801103155]
+
+[node name="Blind" parent="Players" unique_id=1566899071 instance=ExtResource("1_85yof")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+kind = 0
+
+[node name="Deaf" parent="Players" unique_id=1264690826 instance=ExtResource("1_85yof")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+kind = 1
+
+[node name="Mute" parent="Players" unique_id=1467754606 instance=ExtResource("1_85yof")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+kind = 2
+
+[node name="Party" type="Node" parent="." unique_id=1044943991]
+script = ExtResource("2_14vil")
+
+[node name="SenseFilter" type="Node" parent="." unique_id=152741246 node_paths=PackedStringArray("environment")]
+script = ExtResource("3_jxe34")
+environment = NodePath("../WorldEnvironment")
+
+[node name="Hud" type="CanvasLayer" parent="." unique_id=2136471760]
+
+[node name="Who" type="Label" parent="Hud" unique_id=2041347063]
+offset_right = 40.0
+offset_bottom = 23.0
