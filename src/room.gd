@@ -1,11 +1,22 @@
 extends Node3D
 
+@onready var party: Party = $Party
+@onready var filter: SenseFilter = $SenseFilter
+@onready var who: Label = $Hud/Who
+var everyone: Array[Player] = []
 
-# Called when the node enters the scene tree for the first time.
+
 func _ready() -> void:
-	pass # Replace with function body.
+	for p in $Players.get_children():
+		if p is Player:
+			everyone.append(p)
+	party.active_changed.connect(_on_active_changed)
+	party.setup(everyone)
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func _on_active_changed(p: Player) -> void:
+	if p == null:
+		return
+	filter.apply(p, everyone)
+	who.text = "Você é " + Senses.label(p.kind)
+

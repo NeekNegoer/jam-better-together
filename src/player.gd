@@ -5,6 +5,7 @@ extends CharacterBody3D
 @export var kind: Senses.Kind = Senses.Kind.BLIND
 
 const SPEED := 4.0
+const RUN_SPEED := 6.0
 const MOUSE_SENS := 0.003
 const GRAVITY := 9.8
 
@@ -32,8 +33,11 @@ func _physics_process(delta: float) -> void:
 	if active:
 		var input_dir := Input.get_vector("mover_esquerda", "mover_direita", "mover_frente", "mover_tras")
 		var dir := wish_direction(input_dir, rotation.y)
-		velocity.x = dir.x * SPEED
-		velocity.z = dir.z * SPEED
+		var speed := SPEED
+		if Input.is_action_pressed("correr"):
+			speed = RUN_SPEED
+		velocity.x = dir.x * speed
+		velocity.z = dir.z * speed
 	else:
 		velocity.x = 0
 		velocity.z = 0
