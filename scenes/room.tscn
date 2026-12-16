@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://bxw6kmpspe626" path="res://scenes/player.tscn" id="1_85yof"]
 [ext_resource type="Script" uid="uid://dkgnbbvn8cxd7" path="res://src/party.gd" id="2_14vil"]
 [ext_resource type="Script" uid="uid://cougjnqn1cara" path="res://src/sense_filter.gd" id="3_jxe34"]
+[ext_resource type="PackedScene" uid="uid://cvnscd6x8c8kd" path="res://scenes/crate.tscn" id="5_jxe34"]
 
 [sub_resource type="Environment" id="Environment_g0pve"]
 ambient_light_color = Color(0.39498678, 0.3949867, 0.3949867, 1)
@@ -78,3 +79,6 @@ environment = NodePath("../WorldEnvironment")
 [node name="Who" type="Label" parent="Hud" unique_id=2041347063]
 offset_right = 40.0
 offset_bottom = 23.0
+
+[node name="Crate" parent="." unique_id=176117918 instance=ExtResource("5_jxe34")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -3)

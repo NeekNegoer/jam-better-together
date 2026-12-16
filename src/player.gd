@@ -10,11 +10,12 @@ const MOUSE_SENS := 0.003
 const GRAVITY := 9.8
 
 var active: bool = false
+var _outlined: Interactable = null
 
 @onready var head: Node3D = $Head
 @onready var camera: Camera3D = $Head/Camera
 @onready var touch: OmniLight3D = $Touch
-
+@onready var aim: RayCast3D = $Head/Camera/Aim
 
 static func wish_direction(input: Vector2, yaw: float) -> Vector3:
 	var dir := Vector3(input.x, 0, input.y)
@@ -25,6 +26,25 @@ static func wish_direction(input: Vector2, yaw: float) -> Vector3:
 func set_active(on: bool) -> void:
 	active = on
 	camera.current = on
+
+
+func aimed() -> Interactable:
+	if aim.is_colliding() and aim.get_collider() is Interactable:
+		return aim.get_collider()
+	return null
+
+
+
+func update_outline(target: Interactable) -> void:
+	if target == _outlined:
+		return
+	if _outlined != null:
+		_outlined.set_outlined(false)
+	if target != null:
+		target.set_outlined(true)
+	_outlined = target
+
+
 
 
 func _physics_process(delta: float) -> void:

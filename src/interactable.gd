@@ -1,0 +1,27 @@
+class_name Interactable
+extends StaticBody3D
+
+signal used(by: Player)
+
+@export var label: String = "Objeto"
+@export var mesh: MeshInstance3D
+
+const OUTLINE: Material = preload("res://materials/outline.tres")
+
+
+func can_use(by: Player) -> bool:
+    return true
+
+
+func interact(by: Player) -> bool:
+    if not can_use(by):
+        return false
+    emit_signal("used", by)
+    return true
+
+
+func set_outlined(outlined: bool) -> void:
+    if outlined:
+        mesh.material_overlay = OUTLINE
+    else:
+        mesh.material_overlay = null
