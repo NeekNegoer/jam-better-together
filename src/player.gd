@@ -54,6 +54,10 @@ func _physics_process(delta: float) -> void:
 		var input_dir := Input.get_vector("mover_esquerda", "mover_direita", "mover_frente", "mover_tras")
 		var dir := wish_direction(input_dir, rotation.y)
 		var speed := SPEED
+		if not Senses.can_see(kind):
+			update_outline(aimed())
+		else:
+			update_outline(null)
 		if Input.is_action_pressed("correr"):
 			speed = RUN_SPEED
 		velocity.x = dir.x * speed
@@ -61,6 +65,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = 0
 		velocity.z = 0
+		update_outline(null)
 	move_and_slide()
 
 
@@ -75,3 +80,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		rotation.y -= event.relative.x * MOUSE_SENS
 		head.rotation.x -= event.relative.y * MOUSE_SENS
 		head.rotation.x = clamp(head.rotation.x, deg_to_rad(-80), deg_to_rad(80))
+	if event.is_action_pressed("interagir"):
+		var target := aimed()
+		if target != null:
+			target.interact(self)

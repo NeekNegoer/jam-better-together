@@ -3,6 +3,7 @@ extends Node3D
 @onready var party: Party = $Party
 @onready var filter: SenseFilter = $SenseFilter
 @onready var who: Label = $Hud/Who
+@onready var prompt: Label = $Hud/Prompt
 var everyone: Array[Player] = []
 
 
