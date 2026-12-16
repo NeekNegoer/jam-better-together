@@ -2,6 +2,7 @@ class_name Radio
 extends Interactable
 
 @export var digits: Array[AudioStream]
+@export var intro: AudioStream
 
 var playing := false
 
@@ -23,11 +24,15 @@ func _on_used(_by: Player) -> void:
 
 func _play_code() -> void:
     while not 1 in Game.solved_list:
+        $Voice.stream = intro
+        $Voice.play()
+        await $Voice.finished
+        await get_tree().create_timer(0.6).timeout
         for n in Game.code.split("-"):
-            $Voice.stream = digits[int(n) - 1]
+            $Voice.stream = digits[int(n)]
             $Voice.play()
             await $Voice.finished
             await get_tree().create_timer(0.4).timeout
-        await get_tree().create_timer(2.0).timeout
+        await get_tree().create_timer(3.0).timeout
     playing = false
     

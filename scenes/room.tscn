@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://bxw6kmpspe626" path="res://scenes/player.tscn" id="1_85yof"]
 [ext_resource type="Script" uid="uid://dkgnbbvn8cxd7" path="res://src/party.gd" id="2_14vil"]
 [ext_resource type="Script" uid="uid://cougjnqn1cara" path="res://src/sense_filter.gd" id="3_jxe34"]
+[ext_resource type="PackedScene" uid="uid://bqcnepyv5d2xw" path="res://scenes/intercom.tscn" id="5_jxe34"]
+[ext_resource type="PackedScene" uid="uid://g0aheq5m113o" path="res://scenes/radio.tscn" id="6_jn645"]
 
 [sub_resource type="Environment" id="Environment_g0pve"]
 ambient_light_color = Color(0.39498678, 0.3949867, 0.3949867, 1)
@@ -168,3 +170,9 @@ material = SubResource("StandardMaterial3D_dt4g1")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, 1)
 radius = 0.15
 material = SubResource("StandardMaterial3D_e2q2g")
+
+[node name="Intercom" parent="." unique_id=176117918 instance=ExtResource("5_jxe34")]
+transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, -4.1, 1.2, -2.4)
+
+[node name="Radio" parent="." unique_id=1688671195 instance=ExtResource("6_jn645")]
+transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, 0, 0.5, 4.5)

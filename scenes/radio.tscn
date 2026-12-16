@@ -1,6 +1,17 @@
 [gd_scene format=3 uid="uid://g0aheq5m113o"]
 
 [ext_resource type="Script" uid="uid://drr3eji0reobf" path="res://src/puzzles/radio.gd" id="1_y83x7"]
+[ext_resource type="AudioStream" uid="uid://uwj8c6gwgiu0" path="res://sounds/Zero.wav" id="2_q5v4t"]
+[ext_resource type="AudioStream" uid="uid://uqfrl8xo5bcq" path="res://sounds/One.wav" id="3_c1k7v"]
+[ext_resource type="AudioStream" uid="uid://e8hthiidxgle" path="res://sounds/Two.wav" id="4_4gmlj"]
+[ext_resource type="AudioStream" uid="uid://beqaxhkpuxa85" path="res://sounds/Three.wav" id="5_d4d5w"]
+[ext_resource type="AudioStream" uid="uid://cbc2cxujoqtnf" path="res://sounds/Four.wav" id="6_w5fyh"]
+[ext_resource type="AudioStream" uid="uid://7ifsgbqar4gu" path="res://sounds/Five.wav" id="7_7woen"]
+[ext_resource type="AudioStream" uid="uid://cadhr2688v0u2" path="res://sounds/Six.wav" id="8_sj5r1"]
+[ext_resource type="AudioStream" uid="uid://ddc264dg11elu" path="res://sounds/Seven.wav" id="9_fbk3u"]
+[ext_resource type="AudioStream" uid="uid://cnn0vxfi8pmwo" path="res://sounds/Eight.wav" id="10_4frhg"]
+[ext_resource type="AudioStream" uid="uid://bl2jpatix87f5" path="res://sounds/Nine.wav" id="11_awqxc"]
+[ext_resource type="AudioStream" uid="uid://hkppqarskjup" path="res://sounds/CodeIs.wav" id="12_c1k7v"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_g0pve"]
 size = Vector3(0.6, 0.6, 0.6)
@@ -13,6 +24,8 @@ size = Vector3(0.6, 0.6, 0.6)
 
 [node name="Radio" type="StaticBody3D" unique_id=176117918]
 script = ExtResource("1_y83x7")
+digits = Array[AudioStream]([ExtResource("2_q5v4t"), ExtResource("3_c1k7v"), ExtResource("4_4gmlj"), ExtResource("5_d4d5w"), ExtResource("6_w5fyh"), ExtResource("7_7woen"), ExtResource("8_sj5r1"), ExtResource("9_fbk3u"), ExtResource("10_4frhg"), ExtResource("11_awqxc")])
+intro = ExtResource("12_c1k7v")
 label = "radio"
 
 [node name="Mesh" type="MeshInstance3D" parent="." unique_id=102662488]

@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bqcnepyv5d2xw"]
+
+[ext_resource type="Script" uid="uid://dwwh0vx3std8i" path="res://src/puzzles/intercom.gd" id="1_6lcdq"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_g0pve"]
+size = Vector3(0.6, 0.6, 0.6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dt4g1"]
+albedo_color = Color(0.7490196, 0.15686275, 0.15686275, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g0pve"]
+size = Vector3(0.6, 0.6, 0.6)
+
+[node name="Intercom" type="StaticBody3D" unique_id=176117918 node_paths=PackedStringArray("mesh")]
+script = ExtResource("1_6lcdq")
+label = "intercom"
+mesh = NodePath("Mesh")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=102662488]
+mesh = SubResource("BoxMesh_g0pve")
+surface_material_override/0 = SubResource("StandardMaterial3D_dt4g1")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1004195319]
+shape = SubResource("BoxShape3D_g0pve")

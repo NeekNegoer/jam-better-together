@@ -14,16 +14,18 @@ var heard_code := false
 var solved_list: Array[int] = []
 var time_left := START_TIME
 var over := false
+var mistakes := 0
 
 func reset() -> void:
     heard_code = false
     solved_list.clear()
     time_left = START_TIME
+    mistakes = 0
     over = false
-    var a := randi_range(1, 9)
-    var b := randi_range(1, 9)
-    var c := randi_range(1, 9)
-    var d := randi_range(1, 9)
+    var a := randi_range(0, 9)
+    var b := randi_range(0, 9)
+    var c := randi_range(0, 9)
+    var d := randi_range(0, 9)
     code = str(a) + "-" + str(b) + "-" + str(c) + "-" + str(d)
     target_color = COLORS.pick_random()
 
@@ -70,3 +72,10 @@ func format_time(t: float) -> String:
     var m := int(t) / 60
     var s := int(t) % 60
     return "%d:%02d" % [m, s]
+
+
+func mistake() -> float:
+    var s := minf(30.0, 10.0 + 5.0 * mistakes)
+    penalty(s)
+    mistakes += 1
+    return s

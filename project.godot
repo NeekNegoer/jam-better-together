@@ -14,6 +14,10 @@ config/name="jam-better-together"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[audio]
+
+buses/default_bus_layout="uid://c44kd2ccc0ucm"
+
 [autoload]
 
 Game="*uid://dj7o7ppy0c0ow"
