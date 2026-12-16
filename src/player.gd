@@ -54,6 +54,10 @@ func _physics_process(delta: float) -> void:
 		var input_dir := Input.get_vector("mover_esquerda", "mover_direita", "mover_frente", "mover_tras")
 		var dir := wish_direction(input_dir, rotation.y)
 		var speed := SPEED
+		if Input.is_action_pressed("desenhar") and aim.get_collider() is GlassBoard:
+			aim.get_collider().draw_at(aim.get_collision_point(), aim.get_collision_normal())
+		if Input.is_action_just_released("desenhar") and aim.get_collider() is GlassBoard:
+			aim.get_collider().lift()
 		if not Senses.can_see(kind):
 			update_outline(aimed())
 		else:
@@ -84,3 +88,5 @@ func _unhandled_input(event: InputEvent) -> void:
 		var target := aimed()
 		if target != null:
 			target.interact(self)
+		
+
