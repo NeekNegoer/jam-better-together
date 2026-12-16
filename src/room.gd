@@ -17,6 +17,7 @@ func _ready() -> void:
 	party.setup(everyone)
 	Game.reset()
 	Game.message.connect(_on_message)
+	Game.solved.connect(_on_solved)
 
 
 func _process(_delta: float) -> void:
@@ -42,3 +43,8 @@ func _on_message(text: String) -> void:
 	await get_tree().create_timer(3.0).timeout
 	if message.text == text:
 		message.text = ""
+
+
+func _on_solved(n: int) -> void:
+	var light := get_node("Progress/L%d" % n)
+	light.material.albedo_color = Color.GREEN
