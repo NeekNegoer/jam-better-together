@@ -15,6 +15,17 @@ func _ready() -> void:
 	party.setup(everyone)
 
 
+func _process(_delta: float) -> void:
+	var p := party.active()
+	if p == null:
+		return
+	var t := p.aimed()
+	if t != null:
+		prompt.text =  "[E] usar " + t.label
+	else:
+		prompt.text = ""
+
+
 func _on_active_changed(p: Player) -> void:
 	if p == null:
 		return
