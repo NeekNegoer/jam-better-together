@@ -4,6 +4,8 @@ extends Node3D
 @onready var filter: SenseFilter = $SenseFilter
 @onready var who: Label = $Hud/Who
 @onready var prompt: Label = $Hud/Prompt
+@onready var message: Label = $Hud/Message
+
 var everyone: Array[Player] = []
 
 
@@ -13,6 +15,8 @@ func _ready() -> void:
 			everyone.append(p)
 	party.active_changed.connect(_on_active_changed)
 	party.setup(everyone)
+	Game.reset()
+	Game.message.connect(_on_message)
 
 
 func _process(_delta: float) -> void:
@@ -32,3 +36,9 @@ func _on_active_changed(p: Player) -> void:
 	filter.apply(p, everyone)
 	who.text = "Você é " + Senses.label(p.kind)
 
+
+func _on_message(text: String) -> void:
+	message.text = text
+	await get_tree().create_timer(3.0).timeout
+	if message.text == text:
+		message.text = ""
