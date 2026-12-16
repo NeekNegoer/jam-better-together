@@ -7,17 +7,27 @@ var playing := false
 
 
 func can_use(by: Player) -> bool:
-    return Senses.can_hear(by.kind)
+    if not Senses.can_hear(by.kind):
+        return true
+    return false
 
 
-func _on_used(by: Player) -> void:
+func _on_used(_by: Player) -> void:
     if playing:
        return
-    elif 
-    else:
-        for n in Game.code.split("_"):
+    playing = true
+    Game.heard_code = true
+    Game.say("Playing...")
+    _play_code()
+
+
+func _play_code() -> void:
+    while not 1 in Game.solved_list:
+        for n in Game.code.split("-"):
             $Voice.stream = digits[int(n) - 1]
             $Voice.play()
             await $Voice.finished
             await get_tree().create_timer(0.4).timeout
-            playing = false
+        await get_tree().create_timer(2.0).timeout
+    playing = false
+    
