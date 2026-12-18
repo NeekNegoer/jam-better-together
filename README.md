@@ -39,6 +39,16 @@ Solve the puzzles before the timer hits zero. But be careful! Wrong answers cost
 ![The deaf next to the radio](images/print-3.png)
 <sub>*The deaf turns on the radio, but can't hear the code.*</sub>
 
+## AI use
+
+I typed all of the game code myself. I used Claude (Anthropic's AI) as a tutor and helper:
+
+- planning the game in small steps and explaining Godot 3D concepts;
+- reviewing my code and helping me find bugs;
+- writing the automated tests (GUT), which are not part of this repository.
+
+No AI-generated art or audio is used in the game. The voice clips are my own recordings.
+
 ---
 
 Made for the Taiyaki Jam to Japan, theme **Better Together**.
