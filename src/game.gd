@@ -6,7 +6,7 @@ signal exploded
 signal escaped
 
 const COLORS := ["blue", "red", "green"]
-const START_TIME := 300.0
+const START_TIME := 10.0
 
 var code := ""
 var target_color := ""

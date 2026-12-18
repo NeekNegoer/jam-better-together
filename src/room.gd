@@ -18,6 +18,7 @@ func _ready() -> void:
 	Game.reset()
 	Game.message.connect(_on_message)
 	Game.solved.connect(_on_solved)
+	Game.exploded.connect(_on_exploded)
 
 
 func _process(_delta: float) -> void:
@@ -48,3 +49,11 @@ func _on_message(text: String) -> void:
 func _on_solved(n: int) -> void:
 	var light := get_node("Progress/L%d" % n)
 	light.material.albedo_color = Color.GREEN
+
+
+func _on_exploded() -> void:
+	$Hud/End.text = "BOOOOM!"
+	$Hud/End.visible = true
+	await get_tree().create_timer(3.0).timeout
+	get_tree().reload_current_scene()
+	
