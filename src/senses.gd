@@ -19,9 +19,9 @@ static func can_see(kind: Kind) -> bool:
 static func label(kind: Kind) -> String:
     match kind:
         Kind.BLIND:
-            return "Cego"
+            return "Blind"
         Kind.DEAF:
-            return "Surdo"
+            return "Deaf"
         Kind.MUTE:
-            return "Mudo"
+            return "Mute"
     return "?"

@@ -13,7 +13,7 @@ size = Vector3(0.6, 0.6, 0.6)
 
 [node name="Crate" type="StaticBody3D" unique_id=176117918 node_paths=PackedStringArray("mesh")]
 script = ExtResource("1_b66cd")
-label = "caixa"
+label = "crate"
 mesh = NodePath("Mesh")
 
 [node name="Mesh" type="MeshInstance3D" parent="." unique_id=102662488]

@@ -3,7 +3,7 @@ extends StaticBody3D
 
 signal used(by: Player)
 
-@export var label: String = "Objeto"
+@export var label: String = "Object"
 @export var mesh: MeshInstance3D
 @export var refuse_text: String = ""
 

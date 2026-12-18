@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://dbx8hqanuurir" path="res://scenes/lever.tscn" id="9_qtoah"]
 [ext_resource type="Script" uid="uid://dledcsil6l33r" path="res://src/puzzles/bomb.gd" id="10_qtoah"]
 [ext_resource type="Script" uid="uid://qlmdjerepm1e" path="res://src/plate.gd" id="11_eom3m"]
+[ext_resource type="Script" uid="uid://bwivyt3tlswxs" path="res://src/how_to.gd" id="12_tk5fv"]
 
 [sub_resource type="Environment" id="Environment_g0pve"]
 ambient_light_source = 2
@@ -186,6 +187,7 @@ transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.8, -2)
 
 [node name="LeverRed" parent="." unique_id=218002939 instance=ExtResource("9_qtoah")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.4, 1)
 color_name = "red"
 
 [node name="Mesh" parent="LeverRed" index="0" unique_id=102662488]
@@ -264,6 +266,60 @@ transform = Transform3D(-0.8660254, 0, -0.49999997, 0, 1, 0, 0.49999997, 0, -0.8
 
 [node name="Glass3" parent="Glasses" unique_id=838428542 instance=ExtResource("7_qvc4m")]
 transform = Transform3D(0.8660253, 0, -0.5000002, 0, 1, 0, 0.5000002, 0, 0.8660253, 4.5, 1.5, 2.6)
+
+[node name="HowTo" type="CanvasLayer" parent="." unique_id=1998996738]
+process_mode = 3
+layer = 10
+script = ExtResource("12_tk5fv")
+
+[node name="ColorRect" type="ColorRect" parent="HowTo" unique_id=394910589]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.8627451)
+
+[node name="Label" type="Label" parent="HowTo" unique_id=912881427]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 28
+text = "BETTER TOGETHER
+
+Three friends are locked in a room split by glass walls. A bomb is ticking.
+Each one is missing a sense, and nobody can escape alone.
+
+BLIND: sees only outlines of things you can use.
+DEAF: hears nothing.
+MUTE: can't speak, but can write on the glass.
+
+Controls
+WASD move  ·  Mouse look  ·  Shift run
+E use  ·  Tab switch character
+Left click draw on the glass  ·  Esc free the mouse
+
+Solve the puzzles before the timer hits zero. Wrong answers cost time."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Continue" type="Label" parent="HowTo" unique_id=1665849246]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -103.0
+offset_right = 20.0
+offset_bottom = -80.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 28
+text = "Click to continue"
 
 [editable path="LeverRed"]
 [editable path="LeverBlue"]

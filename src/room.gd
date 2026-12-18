@@ -28,7 +28,7 @@ func _process(_delta: float) -> void:
 		return
 	var t := p.aimed()
 	if t != null:
-		prompt.text =  "[E] usar " + t.label
+		prompt.text =  "[E] use " + t.label
 	else:
 		prompt.text = ""
 	if 1 in Game.solved_list and 2 in Game.solved_list and not 3 in Game.solved_list:
@@ -40,7 +40,7 @@ func _on_active_changed(p: Player) -> void:
 	if p == null:
 		return
 	filter.apply(p, everyone)
-	who.text = "Você é " + Senses.label(p.kind)
+	who.text = "You are " + Senses.label(p.kind)
 
 
 func _on_message(text: String) -> void:
