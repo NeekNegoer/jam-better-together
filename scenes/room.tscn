@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://cvkx563xs4hni" path="res://scenes/note.tscn" id="8_ybpoa"]
 [ext_resource type="PackedScene" uid="uid://dbx8hqanuurir" path="res://scenes/lever.tscn" id="9_qtoah"]
 [ext_resource type="Script" uid="uid://dledcsil6l33r" path="res://src/puzzles/bomb.gd" id="10_qtoah"]
+[ext_resource type="Script" uid="uid://qlmdjerepm1e" path="res://src/plate.gd" id="11_eom3m"]
 
 [sub_resource type="Environment" id="Environment_g0pve"]
 ambient_light_source = 2
@@ -36,6 +37,12 @@ albedo_color = Color(0.11764706, 0.43529412, 0.8509804, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eom3m"]
 albedo_color = Color(0.16470589, 0.6156863, 0.24705882, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g0pve"]
+size = Vector3(1.2, 1, 1.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p0ek1"]
+albedo_color = Color(0.9490196, 0.7607843, 0.1882353, 1)
 
 [node name="Room" type="Node3D" unique_id=635310879]
 script = ExtResource("1_14vil")
@@ -175,15 +182,6 @@ transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49
 [node name="Radio" parent="." unique_id=1688671195 instance=ExtResource("6_jn645")]
 transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, 0, 0.5, 4.5)
 
-[node name="Glass" parent="." unique_id=901159878 instance=ExtResource("7_qvc4m")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 1.5, -5.2)
-
-[node name="Glass2" parent="." unique_id=276516314 instance=ExtResource("7_qvc4m")]
-transform = Transform3D(-0.8660254, 0, -0.49999997, 0, 1, 0, 0.49999997, 0, -0.8660254, -4.5, 1.5, 2.6)
-
-[node name="Glass3" parent="." unique_id=838428542 instance=ExtResource("7_qvc4m")]
-transform = Transform3D(0.8660253, 0, -0.5000002, 0, 1, 0, 0.5000002, 0, 0.8660253, 4.5, 1.5, 2.6)
-
 [node name="Note" parent="." unique_id=1588925882 instance=ExtResource("8_ybpoa")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.8, -2)
 
@@ -216,6 +214,56 @@ billboard = 1
 shaded = true
 text = "5:00"
 font_size = 96
+
+[node name="Plates" type="Node3D" parent="." unique_id=1793442624]
+visible = false
+
+[node name="PlateBlind" type="Area3D" parent="Plates" unique_id=1514476115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0, -2.5)
+script = ExtResource("11_eom3m")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Plates/PlateBlind" unique_id=372972624]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_g0pve")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Plates/PlateBlind" unique_id=1751966180]
+size = Vector3(1.2, 0.05, 1.2)
+material = SubResource("StandardMaterial3D_p0ek1")
+
+[node name="PlateMute" type="Area3D" parent="Plates" unique_id=261227723]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, -2.5)
+script = ExtResource("11_eom3m")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Plates/PlateMute" unique_id=1468356228]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_g0pve")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Plates/PlateMute" unique_id=1996474302]
+size = Vector3(1.2, 0.05, 1.2)
+material = SubResource("StandardMaterial3D_p0ek1")
+
+[node name="PlateDeaf" type="Area3D" parent="Plates" unique_id=659860438]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
+script = ExtResource("11_eom3m")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Plates/PlateDeaf" unique_id=1634938809]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_g0pve")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Plates/PlateDeaf" unique_id=994178872]
+size = Vector3(1.2, 0.05, 1.2)
+material = SubResource("StandardMaterial3D_p0ek1")
+
+[node name="Glasses" type="Node3D" parent="." unique_id=1426637143]
+
+[node name="Glass" parent="Glasses" unique_id=901159878 instance=ExtResource("7_qvc4m")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 1.5, -5.2)
+
+[node name="Glass2" parent="Glasses" unique_id=276516314 instance=ExtResource("7_qvc4m")]
+transform = Transform3D(-0.8660254, 0, -0.49999997, 0, 1, 0, 0.49999997, 0, -0.8660254, -4.5, 1.5, 2.6)
+
+[node name="Glass3" parent="Glasses" unique_id=838428542 instance=ExtResource("7_qvc4m")]
+transform = Transform3D(0.8660253, 0, -0.5000002, 0, 1, 0, 0.5000002, 0, 0.8660253, 4.5, 1.5, 2.6)
 
 [editable path="LeverRed"]
 [editable path="LeverBlue"]
