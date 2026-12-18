@@ -13,8 +13,7 @@ var active: bool = false
 var _outlined: Interactable = null
 
 @onready var head: Node3D = $Head
-@onready var camera: Camera3D = $Head/Camera
-@onready var touch: OmniLight3D = $Touch
+@onready var camera: Camera3D = $Head/Camera	
 @onready var aim: RayCast3D = $Head/Camera/Aim
 
 static func wish_direction(input: Vector2, yaw: float) -> Vector3:

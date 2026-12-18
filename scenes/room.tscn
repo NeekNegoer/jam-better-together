@@ -7,9 +7,13 @@
 [ext_resource type="PackedScene" uid="uid://bqcnepyv5d2xw" path="res://scenes/intercom.tscn" id="5_jxe34"]
 [ext_resource type="PackedScene" uid="uid://g0aheq5m113o" path="res://scenes/radio.tscn" id="6_jn645"]
 [ext_resource type="PackedScene" uid="uid://bgdnm7co2pcry" path="res://scenes/glass.tscn" id="7_qvc4m"]
+[ext_resource type="PackedScene" uid="uid://cvkx563xs4hni" path="res://scenes/note.tscn" id="8_ybpoa"]
+[ext_resource type="PackedScene" uid="uid://dbx8hqanuurir" path="res://scenes/lever.tscn" id="9_qtoah"]
 
 [sub_resource type="Environment" id="Environment_g0pve"]
+ambient_light_source = 2
 ambient_light_color = Color(0.39498678, 0.3949867, 0.3949867, 1)
+reflected_light_source = 1
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g0pve"]
 shading_mode = 0
@@ -22,6 +26,15 @@ albedo_color = Color(0.8, 0.07058824, 0.07058824, 1)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e2q2g"]
 shading_mode = 0
 albedo_color = Color(0.8, 0.07058824, 0.07058824, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ybpoa"]
+albedo_color = Color(0.8392157, 0.15686275, 0.15686275, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qtoah"]
+albedo_color = Color(0.11764706, 0.43529412, 0.8509804, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eom3m"]
+albedo_color = Color(0.16470589, 0.6156863, 0.24705882, 1)
 
 [node name="Room" type="Node3D" unique_id=635310879]
 script = ExtResource("1_14vil")
@@ -45,7 +58,6 @@ size = Vector3(21, 0.2, 21)
 
 [node name="Ceiling" type="CSGBox3D" parent="Geometry" unique_id=1261217995]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1, -2.6)
-visible = false
 size = Vector3(21, 0.2, 21)
 
 [node name="WallS" type="CSGBox3D" parent="Geometry" unique_id=502736038]
@@ -159,3 +171,30 @@ transform = Transform3D(-0.8660254, 0, -0.49999997, 0, 1, 0, 0.49999997, 0, -0.8
 
 [node name="Glass3" parent="." unique_id=838428542 instance=ExtResource("7_qvc4m")]
 transform = Transform3D(0.8660253, 0, -0.5000002, 0, 1, 0, 0.5000002, 0, 0.8660253, 4.5, 1.5, 2.6)
+
+[node name="Note" parent="." unique_id=1588925882 instance=ExtResource("8_ybpoa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.8, -2)
+
+[node name="LeverRed" parent="." unique_id=218002939 instance=ExtResource("9_qtoah")]
+color_name = "red"
+
+[node name="Mesh" parent="LeverRed" index="0" unique_id=102662488]
+surface_material_override/0 = SubResource("StandardMaterial3D_ybpoa")
+
+[node name="LeverBlue" parent="." unique_id=788030076 instance=ExtResource("9_qtoah")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0.4, 1.9)
+color_name = "blue"
+
+[node name="Mesh" parent="LeverBlue" index="0" unique_id=102662488]
+surface_material_override/0 = SubResource("StandardMaterial3D_qtoah")
+
+[node name="LeverGreen" parent="." unique_id=1675386742 instance=ExtResource("9_qtoah")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.4, 2.7)
+color_name = "green"
+
+[node name="Mesh" parent="LeverGreen" index="0" unique_id=102662488]
+surface_material_override/0 = SubResource("StandardMaterial3D_eom3m")
+
+[editable path="LeverRed"]
+[editable path="LeverBlue"]
+[editable path="LeverGreen"]

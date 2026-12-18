@@ -5,7 +5,7 @@ signal solved(n: int)
 signal exploded
 signal escaped
 
-const COLORS := ["azul", "vermelha", "verde"]
+const COLORS := ["blue", "red", "green"]
 const START_TIME := 300.0
 
 var code := ""

@@ -19,9 +19,6 @@ func apply(player: Player, everyone: Array[Player]) -> void:
     for luz in luzes:
         luz.visible = not s["dark"]
     environment.environment.ambient_light_energy = 0.0 if s["dark"] else 1.0
-    for p in everyone:
-        p.touch.visible = false
-    player.touch.visible = s["dark"]
     AudioServer.set_bus_mute(0, s["muted"])
     if not s["speak"]:
         print("não pode falar")
